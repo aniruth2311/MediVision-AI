@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Account profile, role, approval status, and module permissions for a MediVision AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["ADMIN", "HEALTHCARE_PROFESSIONAL", "USER"] },
+        "status": { "type": "string", "enum": ["active", "pending_approval", "rejected", "suspended"] },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "status", "permissions", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "User Private Info",
+      "description": "PII-isolated email, phone, medical profile, and clinician credential metadata readable only by the owner or verified admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "institution": { "type": "string", "maxLength": 120 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "bloodGroup": { "type": "string", "maxLength": 12 },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "emergencyContactName": { "type": "string", "maxLength": 80 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Server/owner-managed allowlist granting administrator privileges in Firestore rules.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "RiskPrediction": {
+      "title": "Risk Prediction",
+      "description": "Whole-body educational health-risk assessment saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelType": { "type": "string", "enum": ["heart_disease", "diabetes", "hypertension", "respiratory_wellness", "vitality_index"] },
+        "riskCategory": { "type": "string", "enum": ["low", "moderate", "elevated"] },
+        "probabilityPercent": { "type": "number" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "isSyntheticDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "modelType", "riskCategory", "probabilityPercent", "summary", "isSyntheticDemo", "createdAt"]
+    },
+    "ClassificationRecord": {
+      "title": "Classification Record",
+      "description": "Medical image validation and quality metadata (raw image binaries are never stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modality": { "type": "string", "enum": ["chest_xray", "dermatoscopy", "retinal_fundus", "brain_mri", "musculoskeletal_xray", "mammography"] },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "widthPx": { "type": "integer" },
+        "heightPx": { "type": "integer" },
+        "modelStatus": { "type": "string", "enum": ["pending_training", "external_inference"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "modality", "fileName", "widthPx", "heightPx", "modelStatus", "createdAt"]
+    },
+    "AssistantMessage": {
+      "title": "Assistant Message",
+      "description": "Health information assistant conversation turn stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "conversationId", "sender", "content", "createdAt"]
+    },
+    "HealthHistoryEntry": {
+      "title": "Health History Entry",
+      "description": "Owner-scoped longitudinal health, fitness, nutrition, or medication record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["assessment", "imaging", "medicine", "fitness", "nutrition", "profile"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "summary", "createdAt"]
+    },
+    "DatasetMetadata": {
+      "title": "Dataset Metadata",
+      "description": "Administrator-only dataset provenance and model readiness record.",
+      "type": "object",
+      "properties": {
+        "datasetKey": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "modality": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "license": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["registered_not_downloaded", "downloaded", "preprocessed", "training_pending"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["datasetKey", "name", "modality", "license", "status", "ownerId", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "Immutable audit log entry recording authentication, permission, and administrative actions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "module": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "module", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "Contact Inquiry",
+      "description": "General healthcare support inquiry submitted from the public homepage.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "User workspace profile, role, status, and permissions." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "UserPrivateInfo" }, "description": "PII-isolated private contact and clinical profile." },
+    "/admins/{adminId}": { "schema": { "$ref": "AdminRecord" }, "description": "Allowlist of verified administrator UIDs." },
+    "/risk_predictions/{predictionId}": { "schema": { "$ref": "RiskPrediction" }, "description": "Owner-scoped whole-body health risk assessments." },
+    "/classifications/{recordId}": { "schema": { "$ref": "ClassificationRecord" }, "description": "Owner-scoped medical image quality & inspection metadata." },
+    "/assistant_messages/{messageId}": { "schema": { "$ref": "AssistantMessage" }, "description": "Owner-scoped medical assistant conversation history." },
+    "/health_history/{entryId}": { "schema": { "$ref": "HealthHistoryEntry" }, "description": "Owner-scoped longitudinal health, fitness, nutrition, and medicine entries." },
+    "/datasets/{datasetId}": { "schema": { "$ref": "DatasetMetadata" }, "description": "Administrator-only dataset registry and training metadata." },
+    "/activity_logs/{logId}": { "schema": { "$ref": "ActivityLog" }, "description": "Immutable audit log entries for login, logout, and admin actions." },
+    "/contact_inquiries/{inquiryId}": { "schema": { "$ref": "ContactInquiry" }, "description": "Public support inquiries readable only by verified administrators." }
+  }
+}

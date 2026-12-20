@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* MediVision AI — Luminous Pastel Healthcare Palette (No pure white canvas, no dark mode) */
+  --color-canvas: #eef4f0;
+  --color-canvas-warm: #f3f1ed;
+  --color-surface: #f5f9f6;
+  --color-surface-elevated: #f8fbf9;
+  --color-surface-sage: #e1eee6;
+  --color-surface-blue: #e2edf6;
+  --color-surface-lavender: #ece7f5;
+  --color-surface-peach: #f7eae2;
+  --color-surface-teal: #dcedec;
+
+  --color-ink: #1e2f2b;
+  --color-ink-secondary: #415752;
+  --color-ink-muted: #5d736e;
+
+  --color-primary: #2d6f67;
+  --color-primary-hover: #235b54;
+  --color-primary-soft: #d5e8e3;
+
+  --color-sage: #4a7c66;
+  --color-blue: #3f6f98;
+  --color-lavender: #695a96;
+  --color-peach: #b56847;
+  --color-teal: #2e7c7b;
+
+  --color-line: rgba(30, 47, 43, 0.11);
+  --color-line-strong: rgba(30, 47, 43, 0.18);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #eef4f0;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 8% 4%, rgba(210, 232, 223, 0.72), transparent 62%),
+    radial-gradient(ellipse 58% 44% at 92% 8%, rgba(219, 233, 246, 0.68), transparent 60%),
+    radial-gradient(ellipse 52% 42% at 84% 48%, rgba(233, 225, 246, 0.52), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 14% 72%, rgba(246, 228, 217, 0.50), transparent 60%),
+    linear-gradient(180deg, #edf3ef 0%, #eff2f5 48%, #f1f3ee 100%);
+  color: #1e2f2b;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-panel {
+  background-color: rgba(246, 250, 247, 0.84);
+  border: 1px solid rgba(30, 47, 43, 0.10);
+  box-shadow: 0 1px 2px rgba(26, 48, 43, 0.03), 0 10px 28px -18px rgba(32, 62, 55, 0.12);
+}
+
+.surface-glass {
+  background-color: rgba(244, 249, 246, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 47, 43, 0.09);
+}
+
+.gradient-sage-teal {
+  background: linear-gradient(135deg, #e1eee6 0%, #dcedec 100%);
+}
+
+.gradient-blue-lavender {
+  background: linear-gradient(135deg, #e2edf6 0%, #ece7f5 100%);
+}
+
+.gradient-peach-sage {
+  background: linear-gradient(135deg, #f7eae2 0%, #e4efe8 100%);
+}
+
+.gradient-lavender-peach {
+  background: linear-gradient(135deg, #ede8f6 0%, #f7ece4 100%);
+}
+
+/* Focus accessibility ring */
+:focus-visible {
+  outline: 2px solid #2d6f67;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e9f0ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7c9c2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #92ada3;
+}

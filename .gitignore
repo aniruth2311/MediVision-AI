@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+data/
+.playwright-cli/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local backups and recovery files
+*.bak
+*.backup
+*.lastgood.json
+
+
+# Local IDE and release archives
+.aistudio/
+medivision-ai-release.zip
+

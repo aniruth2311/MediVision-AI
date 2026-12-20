@@ -1,0 +1,6 @@
+{
+  "name": "MediVision AI",
+  "description": "Integrated digital healthcare platform offering medical imaging quality analysis, whole-body health assessments, clinical information assistance, interactive full-body 3D anatomy, medication guides, fitness, nutrition, and health history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

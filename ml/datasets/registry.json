@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "runtimeCatalog": "server/mlDatasets.ts",
+  "totalCuratedDatasets": 69,
+  "externalInferenceDependency": false,
+  "notice": "Datasets are NOT redistributed inside this repository. Verified open-access tabular datasets are downloaded and SHA-256 validated on demand into data/ml/datasets/ via the Admin ML Console. Credentialed or large imaging datasets remain registered with official source links and explicit DUA/hardware requirements.",
+  "datasets": [
+    {
+      "key": "nih_chestxray14",
+      "name": "NIH ChestX-ray14",
+      "source": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+      "license": "NIH Clinical Center Public Research Release",
+      "split": { "strategy": "patient_level_group", "train": 0.7, "val": 0.15, "test": 0.15 },
+      "status": "registered_not_downloaded"
+    },
+    {
+      "key": "ham10000",
+      "name": "HAM10000",
+      "source": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DBW86T",
+      "license": "CC BY-NC 4.0",
+      "split": { "strategy": "lesion_id_group", "train": 0.7, "val": 0.15, "test": 0.15 },
+      "status": "registered_not_downloaded"
+    },
+    {
+      "key": "uci_heart_cleveland",
+      "name": "UCI Heart Disease (Cleveland Processed Cohort)",
+      "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+      "license": "CC BY 4.0",
+      "split": { "strategy": "stratified_70_15_15", "train": 0.7, "val": 0.15, "test": 0.15 },
+      "status": "accessible_open_direct"
+    },
+    {
+      "key": "pima_indians_diabetes",
+      "name": "Pima Indians Diabetes Clinical Benchmark",
+      "source": "https://www.niddk.nih.gov/",
+      "license": "Public Benchmark / Educational Use",
+      "split": { "strategy": "stratified_70_15_15", "train": 0.7, "val": 0.15, "test": 0.15 },
+      "status": "accessible_open_direct"
+    }
+  ]
+}
